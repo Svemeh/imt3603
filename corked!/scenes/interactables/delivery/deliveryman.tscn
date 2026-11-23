@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://d2sgl8s6ayrxv" path="res://src/interactables/deliveryman.gd" id="1_7q55s"]
 [ext_resource type="PackedScene" uid="uid://tplthxv7l76w" path="res://assets/models/deliveryGuy/delivery_guy.glb" id="2_n3o0a"]
+[ext_resource type="AudioStream" uid="uid://b7ftko2oqfke0" path="res://assets/audio/Truck_horn_sound.wav" id="3_qnv1o"]
+[ext_resource type="AudioStream" uid="uid://cd3kr300fga3t" path="res://assets/audio/Delivery_guy_Deliver_wine.wav" id="4_6eexf"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_l0bqs"]
 size = Vector3(0.86767197, 2.0902557, 0.35073853)
@@ -17,3 +19,18 @@ transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0.007183373, 0)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1324088438]
 transform = Transform3D(-0.5285731, 0, -0.8488879, 0, 1, 0, 0.8488879, 0, -0.5285731, 0.09627601, 0.0090408325, -0.021478865)
 shape = SubResource("BoxShape3D_l0bqs")
+
+[node name="HornSound" type="AudioStreamPlayer3D" parent="." unique_id=1693500794]
+stream = ExtResource("3_qnv1o")
+volume_db = -12.0
+
+[node name="TalkSound" type="AudioStreamPlayer3D" parent="." unique_id=573859857]
+stream = ExtResource("4_6eexf")
+volume_db = -9.0
+
+[node name="SpeechBubble" type="Node3D" parent="." unique_id=2118527463]
+
+[node name="Label3D" type="Label3D" parent="SpeechBubble" unique_id=1458364272]
+billboard = 1
+no_depth_test = true
+font_size = 48
