@@ -43,7 +43,7 @@ var _sent: bool = false
 
 func _ready() -> void:
 	_set_doors_open(false)
-	speech_bubble.vivible = false
+	speech_bubble.visible = false
 
 ## Sends the driver off with everything on the pad.
 func finish_delivery() -> void:
