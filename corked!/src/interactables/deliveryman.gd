@@ -24,7 +24,7 @@ signal drive_off_finished
 ## Seconds between the horn and the speech bubble
 @export var horn_delay: float = 0.6
 ## Seconds the speech bubble stays up
-@export var bubble_time: float = 3.0
+@export var talk_time: float = 6.0
 ## How far the truck drives forwards before the day ends (this is a rand numb for now)
 @export var drive_distance: float = 30.0
 ## Seconds the drive-off takes
@@ -32,8 +32,6 @@ signal drive_off_finished
 
 @onready var horn_sound: AudioStreamPlayer3D = $HornSound
 @onready var talk_sound: AudioStreamPlayer3D = $TalkSound
-@onready var speech_bubble: Node3D = $SpeechBubble
-@onready var speech_label: Label3D = $SpeechBubble/Label3D
 
 ## True once the truck has been sent, so it cant be sent twice (a variable for now since I dont know
 ## if we should send the truck multiple times)
@@ -43,7 +41,6 @@ var _sent: bool = false
 
 func _ready() -> void:
 	_set_doors_open(false)
-	speech_bubble.visible = false
 
 ## Sends the driver off with everything on the pad.
 func finish_delivery() -> void:
@@ -123,27 +120,14 @@ func _announce_open() -> void:
 	var tween := create_tween()
 	tween.tween_callback(horn_sound.play)
 	tween.tween_interval(horn_delay)
-	tween.tween_callback(_show_bubble)
-	tween.tween_interval(bubble_time)
-	tween.tween_callback(_hide_bubble)
+	tween.tween_callback(_start_talking)
+	tween.tween_interval(talk_time)
+	tween.tween_callback(talk_sound.stop)
 
-## Pops the bubble in with a little bounce and starts the italian talk
-func _show_bubble() -> void:
-	speech_label.text = open_line
-	speech_bubble.scale = Vector3.ZERO
-	speech_bubble.visible = true
-	# Grows the bubble from nothing to full size in 0.25 s. TRANS_BACK + EASE_OUT
-	# overshoots a little and settles back, which gives the "pop" effect
-	create_tween().tween_property(speech_bubble, "scale", Vector3.ONE, 0.25) \
-		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	# Keeping the pitch random, just to kinda make it more random, idk why i added this
+## Starts the italian talk, slightly random pitch each time (different driver i guess)
+func _start_talking() -> void:
 	talk_sound.pitch_scale = randf_range(0.9, 1.15)
 	talk_sound.play()
-
-## Hide the bubble
-func _hide_bubble() -> void:
-	speech_bubble.visible = false
-	talk_sound.stop()
 
 func get_prompt() -> String:
 	if _sent:

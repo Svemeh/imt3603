@@ -26,7 +26,6 @@ volume_db = -12.0
 
 [node name="TalkSound" type="AudioStreamPlayer3D" parent="." unique_id=573859857]
 stream = ExtResource("4_6eexf")
-volume_db = -9.0
 
 [node name="SpeechBubble" type="Node3D" parent="." unique_id=2118527463]
 
