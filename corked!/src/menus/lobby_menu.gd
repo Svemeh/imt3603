@@ -9,6 +9,7 @@ extends Control
 
 
 func _ready() -> void:
+	MenuMusic.play_menu_music()
 	PlayerManager.clear()
 
 	for i in range(player_slots.size()):
@@ -29,14 +30,19 @@ func _unhandled_input(event: InputEvent) -> void:
 		event is InputEventKey or event is InputEventMouseButton
 	) else event.device
 
-	if event.is_action_pressed("interact"):
+	if event.is_action_pressed("menu_back"):
+		get_viewport().set_input_as_handled()
+		_on_back_button_pressed()
+		return
+
+	if event.is_action_pressed("menu_join"):
 		var i: int = PlayerManager.join(device)
 
 		if i != -1:
 			player_slots[i].set_joined(true)
 			get_viewport().set_input_as_handled()
 
-	elif event.is_action_pressed("interact2"):
+	elif event.is_action_pressed("menu_leave"):
 		var i: int = PlayerManager.leave(device)
 
 		if i != -1:
@@ -53,4 +59,5 @@ func _on_start_game_button_pressed() -> void:
 		return
 	GameStats.reset()
 	FermentationSettings.reset()
+	Modifiers.reset()
 	get_tree().change_scene_to_file("res://scenes/game.tscn")

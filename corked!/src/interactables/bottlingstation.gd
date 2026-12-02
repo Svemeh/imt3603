@@ -53,6 +53,8 @@ const WINE_BOTTLE_SCENE: PackedScene = preload("res://scenes/items/full_wine_bot
 @onready var barrel_marker: Marker3D = $BarrelMarker
 ## Where the crate sits
 @onready var crate_marker: Marker3D = $CrateMarker
+## Shows how many bottles are in the crate
+@onready var crate_label: Label3D = $CrateLabel
 ## Marker3D the bottle travels through, in order (filler -> order -> conveyor
 ## end)
 @onready var _path_points: Array[Node] = $BottlePath.get_children()
@@ -73,6 +75,9 @@ var _hits: int = 0
 
 
 func _ready() -> void:
+	base_break_chance *= Modifiers.break_chance_multiplier
+	break_chance_step *= Modifiers.break_chance_multiplier
+	hits_to_fix += Modifiers.extra_repair_hits
 	## To start the break chance
 	_break_chance = base_break_chance
 	_spawn_crate()
@@ -84,6 +89,8 @@ func _physics_process(_delta: float) -> void:
 	if (crate == null or not is_instance_valid(crate) or crate.get_parent() 
 	!= crate_marker):
 		_spawn_crate()
+	crate_label.text = "Bottles %d/%d" % [crate.bottles, crate.capacity]
+	crate_label.visible = is_player_near()
 
 
 ## Function for spawn crate
@@ -146,6 +153,8 @@ func interact(player: Player) -> void:
 		return
 	
 	_busy = true
+	# nobody can take crate when bottle is on its way into crate
+	crate.can_pick_up = false
 	barrel.juice_amount -= 1
 	if barrel.juice_amount <= 0:
 		# empty barrel turn back to normal barrel for next batch
@@ -189,8 +198,8 @@ func _on_bottle_arrived(bottle: Node3D, target_crate: WineBox) -> void:
 	_busy = false
 	if is_instance_valid(target_crate):
 		target_crate.add_bottle(bottle)
-		if target_crate.is_full():
-			target_crate.can_pick_up = true
+		# was: only when target_crate.is_full()
+		target_crate.can_pick_up = true
 	else:
 		bottle.queue_free()
 	_roll_breakdown()
@@ -268,11 +277,3 @@ func get_prompt() -> String:
 	if not barrel.is_wine or barrel.juice_amount <= 0:
 		return "Barrel empty - take it back"
 	return "Bottle wine (%d/%d)" % [crate.bottles, crate.capacity]
-
-
-## Tells the popup manager whether this machine needs its window to stay open
-## even when a player walks away to fetch the hammer. For now, _busy covers
-## the existing bottle-filling/travel sequence and clears when the bottle arrives.
-## Include paused-for-repair/jammed states here when that minigame is added.
-# func is_running() -> bool:
-# 	return _busy

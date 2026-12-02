@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://dxhxl5ttjsu11" path="res://scenes/interactables/delivery/delivery_point.tscn" id="8_0tnpc"]
 [ext_resource type="PackedScene" uid="uid://06igqmhwgbxb" path="res://scenes/interactables/bottlingstation.tscn" id="9_7blmr"]
 [ext_resource type="Script" uid="uid://ctutpwai0tgly" path="res://src/game_camera.gd" id="9_camera"]
+[ext_resource type="PackedScene" uid="uid://c36bn0dnihi8c" path="res://scenes/interactables/crate_table.tscn" id="10_ca42v"]
 [ext_resource type="PackedScene" uid="uid://cqs6mvv25dha5" path="res://scenes/interactables/barrel_stack.tscn" id="10_ir15t"]
 [ext_resource type="PackedScene" uid="uid://b6hkmvrjfcamk" path="res://scenes/interactables/stomping_station.tscn" id="10_t75ul"]
 [ext_resource type="PackedScene" path="res://scenes/ui/station_window_mount.tscn" id="10_window"]
@@ -19,9 +20,13 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/fermentation_window.tscn" id="12_ferm_window"]
 [ext_resource type="PackedScene" uid="uid://ddcq2jts273pb" path="res://scenes/ui/round_transition.tscn" id="12_round_transition"]
 [ext_resource type="PackedScene" path="res://scenes/items/broom.tscn" id="13_broom"]
+[ext_resource type="AudioStream" uid="uid://cd32wep72102u" path="res://assets/audio/ItalianGameMusic.wav" id="17_rysoc"]
+[ext_resource type="PackedScene" uid="uid://d0f7dn1f8a5sf" path="res://scenes/interactables/automatic_door.tscn" id="90_door"]
+[ext_resource type="PackedScene" uid="uid://d2kd0dters7od" path="res://scenes/interactables/pressure_plate.tscn" id="91_plate"]
 
 [node name="Game" type="Node" unique_id=992513680]
 script = ExtResource("1_lbhrr")
+debug_mode = true
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=299118941]
 transform = Transform3D(1, 0, 0, 0, 0.5, 0.8660254, 0, -0.8660254, 0.5, 8.9999485, 10.010176, 9.98819)
@@ -94,8 +99,12 @@ pixel_size = 0.028
 [node name="HammerShelf" parent="." unique_id=1530165772 instance=ExtResource("7_kvuet")]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 7.7779016, 0.6760309, 9.27643)
 
+[node name="CrateTable" parent="." unique_id=1786547588 instance=ExtResource("10_ca42v")]
+transform = Transform3D(-1.7484555e-07, 0, 4, 0, 4, 0, -4, 0, -1.7484555e-07, 16.941584, 0.5908952, 8.882295)
+
 [node name="BarrelStack" parent="." unique_id=1108354708 instance=ExtResource("10_ir15t")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8094912, 0, 9.807368)
+remaining = 1
 
 [node name="RoundTimer" type="Node" parent="." unique_id=549847404]
 script = ExtResource("5_iywne")
@@ -112,17 +121,31 @@ window_paths = Array[NodePath]([NodePath("../StompingStation/MinigameWindowPrevi
 
 [node name="RoundTransition" parent="." unique_id=1920663775 instance=ExtResource("12_round_transition")]
 
-[node name="PlayerSpawns" type="Node3D" parent="." unique_id=86370847]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7000003, 0, 2.7)
+[node name="GameMusic" type="AudioStreamPlayer" parent="." unique_id=1524047952]
+stream = ExtResource("17_rysoc")
+volume_db = -12.0
+autoplay = true
 
-[node name="Player1" type="Marker3D" parent="PlayerSpawns" unique_id=1400432226]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0000005, 0, 2.9999998)
+[node name="AutomaticDoor" parent="." unique_id=1730021001 instance=ExtResource("90_door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 0, 3)
 
-[node name="Player2" type="Marker3D" parent="PlayerSpawns" unique_id=1615413250]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5000005, 0, 2.9999998)
+[node name="PressurePlate" parent="." unique_id=1730021002 node_paths=PackedStringArray("doors") instance=ExtResource("91_plate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9181156, 0, 12.385619)
+doors = [NodePath("../AutomaticDoor")]
 
-[node name="Player3" type="Marker3D" parent="PlayerSpawns" unique_id=1559856393]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0000005, 0, 9)
+[node name="PlayerSpawns" type="Node3D" parent="." unique_id=672170910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.419197, 0, 9.561514)
 
-[node name="Player4" type="Marker3D" parent="PlayerSpawns" unique_id=776057724]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5000005, 0, 9)
+[node name="Player1" type="Marker3D" parent="PlayerSpawns" unique_id=1476265023]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.21772, 0, -0.94382286)
+
+[node name="Player2" type="Marker3D" parent="PlayerSpawns" unique_id=1839193216]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0845184, 0, -1.0981331)
+
+[node name="Player3" type="Marker3D" parent="PlayerSpawns" unique_id=1616223269]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3958588, 0, 1.6910973)
+
+[node name="Player4" type="Marker3D" parent="PlayerSpawns" unique_id=1494465462]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9490776, 0, 1.9830875)
+
+[editable path="Map"]
