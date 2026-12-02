@@ -111,3 +111,18 @@ script = ExtResource("11_preview")
 window_paths = Array[NodePath]([NodePath("../StompingStation/MinigameWindowPreview"), NodePath("../FermentationStation/MinigameWindowPreview"), NodePath("../Bottlingstation/RepairPopupAnchor/MinigameWindowPreview")])
 
 [node name="RoundTransition" parent="." unique_id=1920663775 instance=ExtResource("12_round_transition")]
+
+[node name="PlayerSpawns" type="Node3D" parent="." unique_id=86370847]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7000003, 0, 2.7)
+
+[node name="Player1" type="Marker3D" parent="PlayerSpawns" unique_id=1400432226]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0000005, 0, 2.9999998)
+
+[node name="Player2" type="Marker3D" parent="PlayerSpawns" unique_id=1615413250]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5000005, 0, 2.9999998)
+
+[node name="Player3" type="Marker3D" parent="PlayerSpawns" unique_id=1559856393]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0000005, 0, 9)
+
+[node name="Player4" type="Marker3D" parent="PlayerSpawns" unique_id=776057724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5000005, 0, 9)
