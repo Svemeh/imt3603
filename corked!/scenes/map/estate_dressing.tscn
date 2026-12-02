@@ -909,6 +909,57 @@ collision_mask = 0
 [node name="Collision" type="CollisionShape3D" parent="Planting/DrivewayCypress31_25/Trunk" unique_id=70027495]
 shape = SubResource("BoxShape3D_5lhel")
 
+[node name="DrivewayCypress31_26" parent="Planting" unique_id=1041200542 instance=ExtResource("9_vinyy")]
+transform = Transform3D(1.3086215, 0, 0, 0, 1.4885204, 0, 0, 0, 1.633327, 33.97428, 0, -4.4803824)
+
+[node name="Trunk" type="StaticBody3D" parent="Planting/DrivewayCypress31_26" unique_id=1776702149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Planting/DrivewayCypress31_26/Trunk" unique_id=91153992]
+shape = SubResource("BoxShape3D_5lhel")
+
+[node name="DrivewayCypress31_27" parent="Planting" unique_id=215789496 instance=ExtResource("9_vinyy")]
+transform = Transform3D(1.2962025, 0, 0, 0, 1.4885204, 0, 0, 0, 1.633327, 33.97428, 0, -1.8865979)
+
+[node name="Trunk" type="StaticBody3D" parent="Planting/DrivewayCypress31_27" unique_id=870096893]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Planting/DrivewayCypress31_27/Trunk" unique_id=193564857]
+shape = SubResource("BoxShape3D_5lhel")
+
+[node name="DrivewayCypress31_28" parent="Planting" unique_id=273804625 instance=ExtResource("9_vinyy")]
+transform = Transform3D(1.327933, 0, 0, 0, 1.4885204, 0, 0, 0, 1.633327, 33.550793, 0, 9.694307)
+
+[node name="Trunk" type="StaticBody3D" parent="Planting/DrivewayCypress31_28" unique_id=1786529542]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Planting/DrivewayCypress31_28/Trunk" unique_id=727915699]
+transform = Transform3D(2.4915574, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
+shape = SubResource("BoxShape3D_5lhel")
+
+[node name="DrivewayCypress31_29" parent="Planting" unique_id=1349992474 instance=ExtResource("9_vinyy")]
+transform = Transform3D(1.241398, 0, 0, 0, 1.4885204, 0, 0, 0, 1.633327, 33.550793, 0, 14.92183)
+
+[node name="Trunk" type="StaticBody3D" parent="Planting/DrivewayCypress31_29" unique_id=620241292]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Planting/DrivewayCypress31_29/Trunk" unique_id=1008319480]
+shape = SubResource("BoxShape3D_5lhel")
+
+[node name="DrivewayCypress31_30" parent="Planting" unique_id=399151540 instance=ExtResource("9_vinyy")]
+transform = Transform3D(1.3324742, 0, 0, 0, 1.4885204, 0, 0, 0, 1.633327, 33.550793, 0, 18.498127)
+
+[node name="Trunk" type="StaticBody3D" parent="Planting/DrivewayCypress31_30" unique_id=564153573]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Planting/DrivewayCypress31_30/Trunk" unique_id=19703708]
+shape = SubResource("BoxShape3D_5lhel")
+
 [node name="NorthLavender_00" parent="Planting" unique_id=248692445 instance=ExtResource("10_24yes")]
 transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -13.5, 0.02, -8.9)
 

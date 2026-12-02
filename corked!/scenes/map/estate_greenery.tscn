@@ -7,6 +7,12 @@
 [ext_resource type="ArrayMesh" uid="uid://b466qrinhfkli" path="res://models/map/environment/mediterranean_leafy_shrub.res" id="5_0ibbe"]
 [ext_resource type="PackedScene" uid="uid://bt62m2bn25pdn" path="res://models/map/environment/olive_tree_detail.glb" id="6_dkckh"]
 [ext_resource type="Script" uid="uid://urpw0isglq36" path="res://src/editor_safe_multimesh.gd" id="99_reload_safe"]
+[ext_resource type="PackedScene" uid="uid://b1jsey07n5yk" path="res://models/map/environment/italian_stone_pine_a.glb" id="100_pine_a"]
+[ext_resource type="PackedScene" uid="uid://c6jybbus2hy34" path="res://models/map/environment/italian_stone_pine_b.glb" id="101_pine_b"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_PineTrunk"]
+height = 3.4
+radius = 0.25
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_18d5w"]
 render_priority = 0
@@ -2026,6 +2032,58 @@ height = 1.2
 radius = 0.24
 
 [node name="LushGreenery" type="Node3D" unique_id=1256389151]
+
+[node name="RightSideStonePines" type="Node3D" parent="." unique_id=1593714895]
+
+[node name="StonePineNorth" parent="RightSideStonePines" unique_id=833930763 instance=ExtResource("100_pine_a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.979237, 0, -0.6)
+
+[node name="Trunk" type="StaticBody3D" parent="RightSideStonePines/StonePineNorth" unique_id=673813983]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RightSideStonePines/StonePineNorth/Trunk" unique_id=1619166937]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+shape = SubResource("CylinderShape3D_PineTrunk")
+
+[node name="StonePineSouth" parent="RightSideStonePines" unique_id=1620593898 instance=ExtResource("101_pine_b")]
+transform = Transform3D(0.76756215, 0, 0.5251175, 0, 1.05, 0, -0.5251175, 0, 0.76756215, 34.755665, 0, 7.1)
+
+[node name="Trunk" type="StaticBody3D" parent="RightSideStonePines/StonePineSouth" unique_id=910090643]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RightSideStonePines/StonePineSouth/Trunk" unique_id=728538270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+shape = SubResource("CylinderShape3D_PineTrunk")
+
+[node name="StonePineSouth2" parent="RightSideStonePines" unique_id=2000375445 instance=ExtResource("101_pine_b")]
+transform = Transform3D(0.76756215, 0, 0.5251175, 0, 1.05, 0, -0.5251175, 0, 0.76756215, 35.491814, 0, 11.716053)
+
+[node name="Trunk" type="StaticBody3D" parent="RightSideStonePines/StonePineSouth2" unique_id=957815207]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RightSideStonePines/StonePineSouth2/Trunk" unique_id=516821003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+shape = SubResource("CylinderShape3D_PineTrunk")
+
+[node name="StonePineSouth3" parent="RightSideStonePines" unique_id=444096720 instance=ExtResource("101_pine_b")]
+transform = Transform3D(0.76756215, 0, 0.5251175, 0, 1.05, 0, -0.5251175, 0, 0.76756215, 35.491814, 0, 1.8956165)
+
+[node name="Trunk" type="StaticBody3D" parent="RightSideStonePines/StonePineSouth3" unique_id=2041037954]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RightSideStonePines/StonePineSouth3/Trunk" unique_id=1086314884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+shape = SubResource("CylinderShape3D_PineTrunk")
+
+[node name="StonePineSouth4" parent="RightSideStonePines" unique_id=11480611 instance=ExtResource("101_pine_b")]
+transform = Transform3D(0.76756215, 0, 0.5251175, 0, 1.05, 0, -0.5251175, 0, 0.76756215, 34.16646, 0, -7.31705)
+
+[node name="Trunk" type="StaticBody3D" parent="RightSideStonePines/StonePineSouth4" unique_id=437480849]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RightSideStonePines/StonePineSouth4/Trunk" unique_id=896561833]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+shape = SubResource("CylinderShape3D_PineTrunk")
 
 [node name="VineyardBeds" type="Node3D" parent="." unique_id=1975933710]
 
@@ -4397,7 +4455,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 shape = SubResource("CylinderShape3D_itxkc")
 
 [node name="GardenOlive_160" parent="AdditionalTrees" unique_id=1902759937 instance=ExtResource("6_dkckh")]
-transform = Transform3D(-0.6698126, 0, -0.20334953, 0, 0.7, 0, 0.20334953, 0, -0.6698126, 29.9, 0, 1)
+transform = Transform3D(-0.6698126, 0, -0.20334953, 0, 0.7, 0, 0.20334953, 0, -0.6698126, 33.917046, 0, 1)
 
 [node name="Trunk" type="StaticBody3D" parent="AdditionalTrees/GardenOlive_160" unique_id=686378581]
 collision_mask = 0
