@@ -994,23 +994,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.5, 0, 13.5)
 [node name="Cobble_0_50" parent="DeliveryApron" unique_id=382156596 instance=ExtResource("25_walk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.5, 0, 16.5)
 
-[node name="Cobble_0_51" parent="DeliveryApron" unique_id=1269809256 instance=ExtResource("25_walk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.5, 0, 19.5)
-
-[node name="Cobble_0_52" parent="DeliveryApron" unique_id=1096703600 instance=ExtResource("25_walk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.5, 0, 22.5)
-
 [node name="Cobble_0_57" parent="DeliveryApron" unique_id=934591338 instance=ExtResource("24_road")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.5, 0, 13.5)
 
 [node name="Cobble_0_58" parent="DeliveryApron" unique_id=129562946 instance=ExtResource("24_road")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.5, 0, 16.5)
-
-[node name="Cobble_0_59" parent="DeliveryApron" unique_id=756965249 instance=ExtResource("24_road")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.5, 0, 19.5)
-
-[node name="Cobble_0_60" parent="DeliveryApron" unique_id=581794760 instance=ExtResource("24_road")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.5, 0, 22.5)
 
 [node name="Cobble_0_65" parent="DeliveryApron" unique_id=1312501199 instance=ExtResource("24_road")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.5, 0, 13.5)
@@ -1018,23 +1006,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.5, 0, 13.5)
 [node name="Cobble_0_66" parent="DeliveryApron" unique_id=1293606111 instance=ExtResource("24_road")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.5, 0, 16.5)
 
-[node name="Cobble_0_67" parent="DeliveryApron" unique_id=1407430296 instance=ExtResource("24_road")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.5, 0, 19.5)
-
-[node name="Cobble_0_68" parent="DeliveryApron" unique_id=1276348202 instance=ExtResource("24_road")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.5, 0, 22.5)
-
 [node name="Cobble_0_73" parent="DeliveryApron" unique_id=701762734 instance=ExtResource("24_road")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.5, 0, 13.5)
 
 [node name="Cobble_0_74" parent="DeliveryApron" unique_id=2000135209 instance=ExtResource("24_road")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.5, 0, 16.5)
-
-[node name="Cobble_0_75" parent="DeliveryApron" unique_id=341108727 instance=ExtResource("24_road")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.5, 0, 19.5)
-
-[node name="Cobble_0_76" parent="DeliveryApron" unique_id=1270506703 instance=ExtResource("24_road")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.5, 0, 22.5)
 
 [node name="Cobble_0_8" parent="DeliveryApron" unique_id=1540408924 instance=ExtResource("24_road")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.5, 0, 4.5)
