@@ -19,11 +19,19 @@ signal drive_off_finished
 @export var truck_door: Marker3D
 ## Seconds the driver takes to walk to the truck door
 @export var walk_time: float = 2.5
-
+## What the driver says when the truck opens
+@export var open_line: String = "Load it up, I've gotta go soon!"
+## Seconds between the horn and the speech bubble
+@export var horn_delay: float = 0.6
+## Seconds the speech bubble stays up
+@export var talk_time: float = 6.0
 ## How far the truck drives forwards before the day ends (this is a rand numb for now)
 @export var drive_distance: float = 30.0
 ## Seconds the drive-off takes
 @export var drive_time: float = 2.5
+
+@onready var horn_sound: AudioStreamPlayer3D = $HornSound
+@onready var talk_sound: AudioStreamPlayer3D = $TalkSound
 
 ## True once the truck has been sent, so it cant be sent twice (a variable for now since I dont know
 ## if we should send the truck multiple times)
@@ -88,6 +96,7 @@ func open_for_loading() -> void:
 		return
 	delivery_zone.open()
 	_set_doors_open(true)
+	_announce_open()
 
 ## The driver dissapears, aka gets in the truck: I just hide him for now
 func _hide_driver() -> void:
@@ -104,6 +113,21 @@ func interact(player: Player) -> void:
 	if not can_interact(player):
 		return
 	finish_delivery()
+	
+## Horn, then the driver tells the player to hurry
+func _announce_open() -> void:
+	# Runs the steps one after another in the order they are in here under
+	var tween := create_tween()
+	tween.tween_callback(horn_sound.play)
+	tween.tween_interval(horn_delay)
+	tween.tween_callback(_start_talking)
+	tween.tween_interval(talk_time)
+	tween.tween_callback(talk_sound.stop)
+
+## Starts the italian talk, slightly random pitch each time (different driver i guess)
+func _start_talking() -> void:
+	talk_sound.pitch_scale = randf_range(0.9, 1.15)
+	talk_sound.play()
 
 func get_prompt() -> String:
 	if _sent:
