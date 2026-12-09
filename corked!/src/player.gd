@@ -64,6 +64,8 @@ func act(action: String) -> String:
 
 
 func _ready() -> void:
+	run_speed *= Modifiers.run_speed_multiplier
+	fall_stun_time *= Modifiers.stun_time_multiplier
 	setup_player_variant()
 	animation_player.play(idle_animation)
 
@@ -263,11 +265,21 @@ func _get_target() -> Interactable:
 ## attempts to interact with closest interactable
 func try_interact() -> void:
 	var target := _get_target()
+	if target == null:
+		target = _get_nearby_minigame()
 
 	if target:
 		target.interact(self)
 		# Update the popup after the action, so it sees the new machine state.
 		station_interacted.emit(target)
+
+## A running fermentation station close enough to play, even if the
+## InteractArea in front of the player is not touching it
+func _get_nearby_minigame() -> Interactable:
+	for station in get_tree().get_nodes_in_group("fermentation_stations"):
+		if station.can_play_from(self):
+			return station
+	return null
 
 ## True when the player is carrying something
 func is_holding() -> bool:
@@ -362,8 +374,8 @@ func transfer_item() -> Item:
 	return item
 
 ## Drops the held item on the ground where the hands are
-func drop_item() -> void:
-	if held_item == null or not held_item.can_drop:
+func drop_item(force: bool = false) -> void:
+	if held_item == null or (not held_item.can_drop and not force):
 		return
 
 	var item := transfer_item()
@@ -456,7 +468,7 @@ func crash() -> void:
 		hand_marker.global_position.z
 	)
 
-	drop_item()
+	drop_item(item is WineBox or item is Hammer)
 
 	# Item could not be dropped (e.g. the hammer)
 	if held_item == item:
