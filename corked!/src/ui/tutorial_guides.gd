@@ -24,6 +24,8 @@ var _crate_goal: Dictionary = {}
 var _truck_announced: bool = false
 var _plates: Array[PressurePlate] = []
 var _plate_goal: Dictionary = {}
+## Minigame bounds for the current draw; computed once per frame.
+var _window_rects: Array[Rect2] = []
 var _markup := RegEx.create_from_string("\\[[^\\]]*\\]")
 
 func _ready() -> void:
@@ -496,7 +498,8 @@ func _draw_guides() -> void:
 		return
 	var viewport_size := get_viewport().get_visible_rect().size
 	var scale_ui := clampf(viewport_size.x / 1648.0, 0.75, 1.25)
-	var occupied: Array[Rect2] = _minigame_rects()
+	_window_rects = _minigame_rects()
+	var occupied: Array[Rect2] = _window_rects.duplicate()
 	# First-time destinations remain visible until completed, not for a short timer.
 	for marker in _destination_markers():
 		_waypoint(marker.at, marker.text, Color("f7d478"), scale_ui)
@@ -587,7 +590,7 @@ func _waypoint(at: Vector3, text: String, colour: Color, scale_ui: float) -> voi
 	_ring(at, colour, 0.7)
 	var tip := _screen(at) + Vector2(0, -14.0 + sin(_elapsed * 2.0) * 3.0) * scale_ui
 	var arrow_bounds := Rect2(tip - Vector2(16, 24) * scale_ui, Vector2(32, 24) * scale_ui)
-	for window_rect in _minigame_rects():
+	for window_rect in _window_rects:
 		if window_rect.intersects(arrow_bounds):
 			return
 	var arrow := PackedVector2Array([tip, tip + Vector2(-12, -14) * scale_ui, tip + Vector2(-5, -14) * scale_ui, tip + Vector2(-5, -24) * scale_ui, tip + Vector2(5, -24) * scale_ui, tip + Vector2(5, -14) * scale_ui, tip + Vector2(12, -14) * scale_ui, tip])
@@ -597,7 +600,7 @@ func _waypoint(at: Vector3, text: String, colour: Color, scale_ui: float) -> voi
 	var width := FONT.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
 	var label_at := tip + Vector2(-width * 0.5, -31 * scale_ui)
 	var label_rect := Rect2(label_at - Vector2(0, font_size), Vector2(width, font_size + 4))
-	for window_rect in _minigame_rects():
+	for window_rect in _window_rects:
 		if window_rect.intersects(label_rect):
 			return
 	_canvas.draw_string_outline(FONT, label_at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, 5, Color("38291f"))
@@ -614,7 +617,7 @@ func _ring(at: Vector3, colour: Color, radius: float) -> void:
 	var screen_bounds := Rect2(points[0], Vector2.ZERO)
 	for point in points:
 		screen_bounds = screen_bounds.expand(point)
-	for window_rect in _minigame_rects():
+	for window_rect in _window_rects:
 		if window_rect.intersects(screen_bounds):
 			return
 	_canvas.draw_polyline(points, colour, 2.5, true)
