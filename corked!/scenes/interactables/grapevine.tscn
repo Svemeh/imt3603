@@ -13,7 +13,7 @@ script = ExtResource("1_kcfbs")
 metadata/_custom_type_script = "uid://d0hyj5o0ntn61"
 
 [node name="Timer" type="Timer" parent="." unique_id=1996272969]
-wait_time = 5.0
+wait_time = 15.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=547035696]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0055134296, 0.7385459, 0.0055205524)
