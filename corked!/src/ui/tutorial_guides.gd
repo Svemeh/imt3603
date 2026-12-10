@@ -26,6 +26,10 @@ var _plates: Array[PressurePlate] = []
 var _plate_goal: Dictionary = {}
 ## Minigame bounds for the current draw; computed once per frame.
 var _window_rects: Array[Rect2] = []
+## Style boxes are reused; allocating them in draw calls ran every frame.
+var _key_style: StyleBoxFlat
+var _panel_styles: Dictionary = {}
+const BUTTON_INK = {"A": Color("6fdd75"), "B": Color("f46d6d"), "X": Color("69baff"), "Y": Color("ffe16b"), "Cross": Color("69baff"), "Circle": Color("f46d6d"), "Square": Color("f1a0de"), "Triangle": Color("6fddbd")}
 var _markup := RegEx.create_from_string("\\[[^\\]]*\\]")
 
 func _ready() -> void:
@@ -547,18 +551,18 @@ func _button(rect: Rect2, binding: String, keyboard: bool, scale_ui: float) -> v
 	var center := rect.get_center()
 	var radius := rect.size.y * 0.5
 	if keyboard:
-		var style := StyleBoxFlat.new()
-		style.bg_color = Color("fff9ed")
-		style.border_color = Color("b6aea2")
-		style.set_border_width_all(2)
-		style.border_width_bottom = 4
-		style.set_corner_radius_all(5)
-		_canvas.draw_style_box(style, rect)
+		if _key_style == null:
+			_key_style = StyleBoxFlat.new()
+			_key_style.bg_color = Color("fff9ed")
+			_key_style.border_color = Color("b6aea2")
+			_key_style.set_border_width_all(2)
+			_key_style.border_width_bottom = 4
+			_key_style.set_corner_radius_all(5)
+		_canvas.draw_style_box(_key_style, rect)
 	else:
 		_canvas.draw_circle(center + Vector2(0, 2) * scale_ui, radius + 1, Color(0, 0, 0, 0.5))
 		_canvas.draw_circle(center, radius, Color("292c31"))
-	var colors := {"A": Color("6fdd75"), "B": Color("f46d6d"), "X": Color("69baff"), "Y": Color("ffe16b"), "Cross": Color("69baff"), "Circle": Color("f46d6d"), "Square": Color("f1a0de"), "Triangle": Color("6fddbd")}
-	var ink: Color = Color("49382b") if keyboard else colors.get(binding, Color.WHITE)
+	var ink: Color = Color("49382b") if keyboard else BUTTON_INK.get(binding, Color.WHITE)
 	var r := 8.0 * scale_ui
 	if not keyboard and binding == "Cross":
 		_canvas.draw_line(center - Vector2(r, r), center + Vector2(r, r), ink, 2.5, true)
@@ -575,13 +579,16 @@ func _button(rect: Rect2, binding: String, keyboard: bool, scale_ui: float) -> v
 		_canvas.draw_string(FONT, center + Vector2(-text_width * 0.5, 7 * scale_ui), binding, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, ink)
 
 func _panel(rect: Rect2, colour: Color) -> void:
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("fff9ed")
-	style.border_color = colour
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(9)
-	style.shadow_color = Color(0.15, 0.09, 0.04, 0.25)
-	style.shadow_size = 3
+	var style: StyleBoxFlat = _panel_styles.get(colour)
+	if style == null:
+		style = StyleBoxFlat.new()
+		style.bg_color = Color("fff9ed")
+		style.border_color = colour
+		style.set_border_width_all(2)
+		style.set_corner_radius_all(9)
+		style.shadow_color = Color(0.15, 0.09, 0.04, 0.25)
+		style.shadow_size = 3
+		_panel_styles[colour] = style
 	_canvas.draw_style_box(style, rect)
 
 func _waypoint(at: Vector3, text: String, colour: Color, scale_ui: float) -> void:
