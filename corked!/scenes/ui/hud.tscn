@@ -141,9 +141,9 @@ stretch_mode = 5
 [node name="Title" type="Label" parent="Design/Resources/Money" unique_id=1779028074]
 layout_mode = 0
 offset_left = 40.0
-offset_top = 5.0
+offset_top = 1.0
 offset_right = 115.0
-offset_bottom = 43.0
+offset_bottom = 39.0
 theme_override_font_sizes/font_size = 27
 text = "Money:"
 vertical_alignment = 1
