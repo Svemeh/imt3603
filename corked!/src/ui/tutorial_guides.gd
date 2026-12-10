@@ -24,6 +24,7 @@ var _crate_goal: Dictionary = {}
 var _truck_announced: bool = false
 var _plates: Array[PressurePlate] = []
 var _plate_goal: Dictionary = {}
+var _markup := RegEx.create_from_string("\\[[^\\]]*\\]")
 
 func _ready() -> void:
 	layer = 4
@@ -322,18 +323,22 @@ func _update_minigame_guides(players: Array[Player]) -> void:
 				lines.append("[color=#%s]P%d[/color]  %s" % [COLOURS[player.player_variant].to_html(false), player.player_index + 1, instruction])
 		if lines.is_empty():
 			lines.append("Move closer to use this station")
-		footer.text = "\n".join(lines)
+		var text := "\n".join(lines)
+		# Re-setting identical text still re-parses BBCode and re-renders the panel viewport.
+		if footer.visible and footer.text == text:
+			continue
+		footer.text = text
 		footer.show()
 		# Reserve wrapped rows too, especially in the narrow repair panel.
 		var rows: int = 0
-		var markup := RegEx.create_from_string("\\[[^\\]]*\\]")
 		var font := footer.get_theme_font("normal_font")
 		for line in lines:
-			var plain := markup.sub(line, "", true)
+			var plain := _markup.sub(line, "", true)
 			var width := font.get_string_size(plain, HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x
 			rows += maxi(1, ceili(width * 1.05 / maxf(base_size.x - 24.0, 1.0)))
 		var footer_height := rows * 38 + 10
-		footer.custom_minimum_size.y = footer_height
+		if footer.custom_minimum_size.y != footer_height:
+			footer.custom_minimum_size.y = footer_height
 		var desired := base_size + Vector2i(0, footer_height + 6)
 		if mount.panel_size != desired:
 			mount.panel_size = desired
