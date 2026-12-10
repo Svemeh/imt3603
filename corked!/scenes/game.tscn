@@ -90,7 +90,7 @@ window_scene = ExtResource("7_trtic")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.91815, 1.1199981, -3.5005941)
 
 [node name="MinigameWindowPreview" parent="FermentationStation" unique_id=1876284186 instance=ExtResource("10_window")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 3, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0, 4.2, 0)
 visible = false
 window_scene = ExtResource("12_ferm_window")
 panel_size = Vector2i(300, 220)
