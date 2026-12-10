@@ -3,7 +3,8 @@ extends Interactable
 
 const BARREL_SCENE: PackedScene = preload("res://scenes/items/barrel.tscn")
 
-@export var remaining: int = 5
+## Starting barrels. Upgrades add to this, capped at Modifiers.MAX_BARRELS.
+@export_range(0, 5) var remaining: int = 5
 
 # Bottom row first: taking from the end removes both top barrels first.
 @onready var _visuals: Array[Node3D] = [
@@ -17,8 +18,9 @@ const BARREL_SCENE: PackedScene = preload("res://scenes/items/barrel.tscn")
 var _max_barrels: int = 0
 
 func _ready() -> void:
-	remaining += Modifiers.extra_barrels
-	_max_barrels = maxi(remaining, _visuals.size())
+	Modifiers.start_barrels = remaining
+	remaining = mini(remaining + Modifiers.extra_barrels, Modifiers.MAX_BARRELS)
+	_max_barrels = Modifiers.MAX_BARRELS
 	_update_visuals()
 
 func has_barrels() -> bool:

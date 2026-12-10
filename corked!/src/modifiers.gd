@@ -60,10 +60,12 @@ const ALL: Array[Dictionary] = [
 ]
 
 const MIN_VINE_REGROW_TIME: float = 1.0
-## How many Extra Barrel upgrades can be bought. Stack shows 5 barrels, so 5 minus the starting count.
-const MAX_EXTRA_BARRELS: int = 3
+## Most barrels a run can have, starting barrels plus Extra Barrel upgrades.
+const MAX_BARRELS: int = 5
 
 var extra_barrels: int = 0
+## Set by BarrelStack from its editor value, so the limit follows the scene.
+var start_barrels: int = 0
 var door_open_delay: float = 0.0
 var vine_regrow_change: float = 0.0
 var extra_stomps: int = 0
@@ -98,7 +100,7 @@ func roll_choices(count: int = 3) -> Array[Dictionary]:
 	# Always offer Extra Barrel until the stack is full, so runs never stall on barrels.
 	var barrel: Dictionary = pool[pool.find_custom(func(m): return m.id == &"extra_barrel")]
 	pool.erase(barrel)
-	if extra_barrels >= MAX_EXTRA_BARRELS:
+	if start_barrels + extra_barrels >= MAX_BARRELS:
 		return pool.slice(0, count)
 	var choices := pool.slice(0, count - 1)
 	choices.insert(randi_range(0, choices.size()), barrel)
