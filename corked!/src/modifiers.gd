@@ -60,6 +60,8 @@ const ALL: Array[Dictionary] = [
 ]
 
 const MIN_VINE_REGROW_TIME: float = 1.0
+## How many Extra Barrel upgrades can be bought. Stack shows 5 barrels, so 5 minus the starting count.
+const MAX_EXTRA_BARRELS: int = 3
 
 var extra_barrels: int = 0
 var door_open_delay: float = 0.0
@@ -93,7 +95,14 @@ func reset() -> void:
 func roll_choices(count: int = 3) -> Array[Dictionary]:
 	var pool := ALL.duplicate()
 	pool.shuffle()
-	return pool.slice(0, count)
+	# Always offer Extra Barrel until the stack is full, so runs never stall on barrels.
+	var barrel: Dictionary = pool[pool.find_custom(func(m): return m.id == &"extra_barrel")]
+	pool.erase(barrel)
+	if extra_barrels >= MAX_EXTRA_BARRELS:
+		return pool.slice(0, count)
+	var choices := pool.slice(0, count - 1)
+	choices.insert(randi_range(0, choices.size()), barrel)
+	return choices
 
 func apply(modifier: Dictionary, remove_debuff: bool) -> void:
 	_apply_buff(modifier.id)
