@@ -148,7 +148,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3958588, 0, 1.6910973)
 [node name="Player4" type="Marker3D" parent="PlayerSpawns" unique_id=1494465462]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9490776, 0, 1.9830875)
 
-[node name="TutorialGuides" type="CanvasLayer" parent="." unique_id=177064498]
+[node name="TutorialGuides" type="CanvasLayer" parent="." unique_id=867446053]
 script = ExtResource("tutorial_guides")
 
 [editable path="Map"]
