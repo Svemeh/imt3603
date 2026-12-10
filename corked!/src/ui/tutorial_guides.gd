@@ -119,6 +119,10 @@ func _refresh_guides() -> void:
 		var prompt := _candidate(player)
 		if not prompt.is_empty():
 			prompt["player"] = player
+			# Resolved here (every 120 ms) instead of in every draw.
+			prompt["binding"] = _binding(player, prompt.action)
+			prompt["keyboard"] = PlayerManager.slots[player.player_index] == PlayerManager.KEYBOARD
+			prompt["target"] = player._get_target() if prompt.action == "interact" else null
 			_prompts.append(prompt)
 	_goal = _next_goal(players)
 	_crate_goal = _crate_destination(players)
@@ -514,13 +518,13 @@ func _draw_guides() -> void:
 		if not is_instance_valid(player) or _camera.is_position_behind(prompt.at):
 			continue
 		# Visibility may change between the 120 ms guide refreshes.
-		if prompt.action == "interact" and _minigame_visible(player._get_target()):
+		if is_instance_valid(prompt.target) and _minigame_visible(prompt.target):
 			continue
 		var colour: Color = COLOURS[player.player_variant]
 		if prompt.ring:
 			_ring(prompt.at, colour, 0.55)
-		var binding := _binding(player, prompt.action)
-		var keyboard: bool = PlayerManager.slots[player.player_index] == PlayerManager.KEYBOARD
+		var binding: String = prompt.binding
+		var keyboard: bool = prompt.keyboard
 		var font_size := roundi(21.0 * scale_ui)
 		var key_width := maxf(32.0 * scale_ui, FONT.get_string_size(binding, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x + 14.0 * scale_ui) if keyboard else 32.0 * scale_ui
 		var width: float = key_width + FONT.get_string_size(prompt.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x + 38.0 * scale_ui
