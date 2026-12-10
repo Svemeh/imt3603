@@ -24,6 +24,11 @@ var _crate_goal: Dictionary = {}
 var _truck_announced: bool = false
 var _plates: Array[PressurePlate] = []
 var _plate_goal: Dictionary = {}
+var _broom: Broom
+var _seen_spills: Array[int] = []
+var _broom_spill: Spill
+var _broom_until: float = 0.0
+var _broom_next_cue: float = 0.0
 ## Minigame bounds for the current draw; computed once per frame.
 var _window_rects: Array[Rect2] = []
 ## Style boxes are reused; allocating them in draw calls ran every frame.
@@ -46,6 +51,8 @@ func _ready() -> void:
 	for node in get_parent().find_children("*", "", true, false):
 		if node is Interactable:
 			_stations.append(node)
+		if node is Broom:
+			_broom = node
 		if node is PressurePlate:
 			_plates.append(node)
 
@@ -128,6 +135,7 @@ func _refresh_guides() -> void:
 	_crate_goal = _crate_destination(players)
 	_plate_goal = _pressure_destination(players)
 	_update_minigame_guides(players)
+	_update_broom_cue(players)
 	# The introduction is the one exception to completion-driven step hints.
 	# Show it first even if a quick player already harvested during the opening.
 	if giorgio_hints and not _spoken.has("harvest"):
@@ -143,11 +151,37 @@ func _refresh_guides() -> void:
 				_show_hint("Time to load the wine! Presto, I'll miss the football!")
 			return
 	# After the introduction, speech follows completed steps only.
-	if giorgio_hints and not _goal.is_empty() and _goal.key != "harvest" and _elapsed >= _next_hint:
+	if giorgio_hints and not _goal.is_empty() and _goal.key not in ["harvest", "grapes"] and _elapsed >= _next_hint:
 		var key: String = _goal.key
 		if not _spoken.has(key):
 			_spoken[key] = true
 			_show_hint(_goal.hint)
+
+## Brief, shared cleanup cue; existing spills never restart its timer.
+func _update_broom_cue(players: Array[Player]) -> void:
+	var active_ids: Array[int] = []
+	var newest: Spill = null
+	for spill in get_tree().get_nodes_in_group("spills"):
+		if spill.is_queued_for_deletion() or not spill.can_sweep():
+			continue
+		var id: int = spill.get_instance_id()
+		active_ids.append(id)
+		if not _seen_spills.has(id):
+			newest = spill
+	_seen_spills = active_ids
+	for player in players:
+		if player.held_item is Broom:
+			_broom_until = 0.0
+			return
+	if not is_instance_valid(_broom) or not _broom.can_pick_up:
+		_broom_until = 0.0
+		return
+	if newest != null and _elapsed >= _broom_next_cue:
+		_broom_spill = newest
+		_broom_until = _elapsed + 5.0
+		_broom_next_cue = _elapsed + 25.0
+	if not is_instance_valid(_broom_spill) or not _broom_spill.can_sweep():
+		_broom_until = 0.0
 
 ## Follow the same nearest-target priorities as Player: give, pickup, interact.
 func _candidate(player: Player) -> Dictionary:
@@ -251,7 +285,7 @@ func _next_goal(players: Array[Player]) -> Dictionary:
 			target = station
 	var lines := {
 		"harvest": "Mamma mia! Wine starts with grapes. Pick a bunch!",
-		"grapes": "Fill up the stomping station with 4 grapes for a full barrel!",
+		"grapes": "", # The station already displays its grape counter.
 		"dock": "Fetch a barrel and place it at the stomping station's output!",
 		"stomp": "Grapes in, barrel ready. Give those feet some work!",
 		"pour": "Juice ready! You may need a friend to enter fermentation.",
@@ -447,8 +481,8 @@ func _crate_destination(players: Array[Player]) -> Dictionary:
 
 func _destination_markers() -> Array[Dictionary]:
 	var markers: Array[Dictionary] = []
-	if not _goal.is_empty() and (not _goal.key in ["store", "load"] or _crate_goal.is_empty()):
-		var labels := {"harvest": "Pick grapes", "grapes": "4 grapes here", "dock": "Barrel needed", "stomp": "Stomp here", "pour": "Pour juice here", "ferment": "Empty barrel here", "bottle": "Wine goes here", "store": "Waiting table", "load": "Load wine"}
+	if not _goal.is_empty() and _goal.key != "grapes" and (not _goal.key in ["store", "load"] or _crate_goal.is_empty()):
+		var labels := {"harvest": "Pick grapes", "dock": "Barrel needed", "stomp": "Stomp here", "pour": "Pour juice here", "ferment": "Empty barrel here", "bottle": "Wine goes here", "store": "Waiting table", "load": "Load wine"}
 		markers.append({"at": _goal.at, "text": _goal.text if not _goal.get("text", "").is_empty() else labels.get(_goal.key, "Go here")})
 	if not _crate_goal.is_empty():
 		markers.append(_crate_goal)
@@ -512,7 +546,11 @@ func _draw_guides() -> void:
 	for marker in _destination_markers():
 		_waypoint(marker.at, marker.text, Color("f7d478"), scale_ui)
 	if not _plate_goal.is_empty():
-		_waypoint(_plate_goal.at, _plate_goal.text, Color("73d9ee"), scale_ui)
+		_waypoint(_plate_goal.at, _plate_goal.text, Color("f7d478"), scale_ui)
+	if _elapsed < _broom_until and is_instance_valid(_broom) and is_instance_valid(_broom_spill):
+		var cue_colour := Color("f7d478")
+		_waypoint(_broom.global_position, "", cue_colour, scale_ui)
+		_ring(_broom_spill.global_position, cue_colour, _broom_spill.radius)
 	for prompt in _prompts:
 		var player: Player = prompt.player
 		if not is_instance_valid(player) or _camera.is_position_behind(prompt.at):
@@ -607,6 +645,8 @@ func _waypoint(at: Vector3, text: String, colour: Color, scale_ui: float) -> voi
 	var arrow := PackedVector2Array([tip, tip + Vector2(-12, -14) * scale_ui, tip + Vector2(-5, -14) * scale_ui, tip + Vector2(-5, -24) * scale_ui, tip + Vector2(5, -24) * scale_ui, tip + Vector2(5, -14) * scale_ui, tip + Vector2(12, -14) * scale_ui, tip])
 	_canvas.draw_colored_polygon(arrow, colour)
 	_canvas.draw_polyline(arrow, Color("38291f"), 2.0, true)
+	if text.is_empty():
+		return
 	var font_size := roundi(19 * scale_ui)
 	var width := FONT.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
 	var label_at := tip + Vector2(-width * 0.5, -31 * scale_ui)

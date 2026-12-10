@@ -12,10 +12,11 @@ collision_mask = 0
 script = ExtResource("1_efj30")
 
 [node name="shelf" parent="." unique_id=1747159989 instance=ExtResource("1_0guap")]
+position = Vector3(0, -0.35, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=706024028]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.009537458, 0.017333984, 0.007507324)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.009537458, -0.332666016, 0.007507324)
 shape = SubResource("BoxShape3D_l0bqs")
 
 [node name="HammerMarker" type="Marker3D" parent="." unique_id=730001745]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12548977, 0)
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.26, 0)

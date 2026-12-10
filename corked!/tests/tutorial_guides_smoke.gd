@@ -78,7 +78,8 @@ func _run() -> void:
 		if index == 0:
 			guide._next_hint = 0.0
 			guide._refresh_guides()
-			check("4 grapes" in guide._hint_text, "Harvest completion asks for four grapes")
+			check(not guide._spoken.has("grapes"), "Grape counter does not get duplicate speech")
+			check(guide._destination_markers().is_empty(), "Grape counter does not get a duplicate marker")
 		stomp.accept_item(p)
 		guide._refresh_guides()
 		check(guide._learned.has("grapes") == (index == 3), "Vat milestone waits for all four grapes")
@@ -199,7 +200,7 @@ func _run() -> void:
 		p.global_position = stomp.global_position + Vector3(0, 0, 0.5)
 		players[1].set_physics_process(false)
 		players[1].global_position = vine.global_position + Vector3(0, 0, 0.5)
-		guide._hint_text = "Fill up the stomping station with 4 grapes for a full barrel!"
+		guide._hint_text = "Mamma mia! Wine starts with grapes. Pick a bunch!"
 		guide._hint_until = guide._elapsed + 30.0
 		for i in 25: await get_tree().physics_frame
 		guide._refresh_guides()
