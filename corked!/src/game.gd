@@ -288,6 +288,7 @@ func _start_next_round() -> void:
 	_day_over = false
 	_prepare_round()
 	await round_transition.reveal_next_round()
+	game_music.play()
 	get_tree().paused = false
 	_owns_pause = false
 	_resetting_round = false
