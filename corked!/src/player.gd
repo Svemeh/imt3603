@@ -97,7 +97,7 @@ func setup_player_variant() -> void:
 			green_model.visible = true
 			animation_player = green_model.get_node("AnimationPlayer")
 
-			idle_animation = "shared/Idle_3"
+			idle_animation = "Idle_3"
 			walk_animation = "Walking"
 			run_animation = "Running"
 
