@@ -312,7 +312,9 @@ func _update_minigame_guides(players: Array[Player]) -> void:
 		var base_size: Vector2i = mount.get_meta("guide_base_size")
 		if not enabled:
 			footer.hide()
-			mount.panel_size = base_size
+			# The setter resizes the SubViewport, so only assign on change.
+			if mount.panel_size != base_size:
+				mount.panel_size = base_size
 			continue
 		var lines: PackedStringArray = []
 		for player in players:
