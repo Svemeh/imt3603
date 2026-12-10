@@ -23,11 +23,11 @@
 [ext_resource type="AudioStream" uid="uid://cd32wep72102u" path="res://assets/audio/ItalianGameMusic.wav" id="17_rysoc"]
 [ext_resource type="PackedScene" uid="uid://d0f7dn1f8a5sf" path="res://scenes/interactables/automatic_door.tscn" id="90_door"]
 [ext_resource type="PackedScene" uid="uid://d2kd0dters7od" path="res://scenes/interactables/pressure_plate.tscn" id="91_plate"]
-
-[ext_resource type="Script" path="res://src/ui/tutorial_guides.gd" id="tutorial_guides"]
+[ext_resource type="Script" uid="uid://clyvpphq3n1qy" path="res://src/ui/tutorial_guides.gd" id="tutorial_guides"]
 
 [node name="Game" type="Node" unique_id=992513680]
 script = ExtResource("1_lbhrr")
+debug_mode = true
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=299118941]
 transform = Transform3D(1, 0, 0, 0, 0.5, 0.8660254, 0, -0.8660254, 0.5, 8.9999485, 10.010176, 9.98819)
@@ -91,7 +91,7 @@ window_scene = ExtResource("7_trtic")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.91815, 1.1199981, -3.5005941)
 
 [node name="MinigameWindowPreview" parent="FermentationStation" unique_id=1876284186 instance=ExtResource("10_window")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 3, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0, 4.2, 0)
 visible = false
 window_scene = ExtResource("12_ferm_window")
 panel_size = Vector2i(300, 220)
@@ -149,6 +149,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3958588, 0, 1.6910973)
 [node name="Player4" type="Marker3D" parent="PlayerSpawns" unique_id=1494465462]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9490776, 0, 1.9830875)
 
-[node name="TutorialGuides" type="CanvasLayer" parent="."]
+[node name="TutorialGuides" type="CanvasLayer" parent="." unique_id=177064498]
 script = ExtResource("tutorial_guides")
+
 [editable path="Map"]
