@@ -114,7 +114,7 @@ If we started again, we would review pull requests more frequently and make the 
 | interactables/automatic_door.gd | Door that opens and closes, with a doorway check | | | All | | | |
 | interactables/barrel_stack.gd | Barrel stack to take barrels from and return them to | Most | | Some | | | |
 | interactables/bottlingstation.gd | Wine to bottles in crates, breakdown and repair | | Touched | Touched | All | | |
-| interactables/crate_table.gd | Table where crates wait before the truck | | Touched | | Most | | |
+| interactables/crate_table.gd | Table where crates wait before the truck | | Touched | | All | | |
 | interactables/delivery_zone.gd | Truck cargo area, places crates and counts bottles | | | Some | Most | | |
 | interactables/deliveryman.gd | Driver: opens the truck, sends the delivery, drives off | | | Some | Most | | |
 | interactables/fermentation_station.gd | Fermentation: pressure minigame with skill checks | | All | | | | |
