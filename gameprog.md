@@ -19,8 +19,8 @@
 - [Development log and retrospectives](DEVLOG.md)
 - [Godot project](corked!/)
 - [Main repository](https://github.com/Svemeh/imt3603)
-- **Other connected repositories:** [Confirm whether there are any; add links or write “None”.]
-- **Individual submissions:** [Add links to the individual submissions stored in the repository. Individual submissions delivered separately in Inspera do not need to be published here.]
+- **Other connected repositories:** None
+- **Individual submissions:** We delivered the individual submissions in Inspera.
 
 ## About the game
 
