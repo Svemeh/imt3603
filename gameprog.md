@@ -90,6 +90,8 @@ In a future project, we would keep a smaller design document current alongside t
 
 We used Claude and ChatGPT for suggestions, visual design exploration, debugging, and ideas. AI-generated visual representations helped us discuss possible directions, while debugging assistance helped us investigate errors. 
 
+Some of the 3D models in the game were made with AI. We used structured prompts in ChatGPT to create visual references based on what the team had agreed about the game, turned these into 3D models with Meshy AI, and adjusted them in Blender where needed before importing them into the project.
+
 We evaluated changes through our normal development workflow: reviewing the changes and playing the game to check the result. A suggestion still needed to fit our intended design and work with the existing project. The team remained responsible for deciding what to include and for checking the integrated result.
 
 ### Group reflection
